@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  faddl-match-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "com.docker.compose.service=faddl-match-app"
+      - "com.docker.compose.project=faddl-match-saas"
+
+networks:
+  default:
+    name: faddl-match-network
